@@ -1,5 +1,6 @@
 import { ForeignKeyConstraintError, UniqueConstraintError, ValidationError } from 'sequelize';
 import { Account, Role } from '../models/index.js';
+import { createWelcomeEmailTemplate } from '../config/welcome-email.template.js';
 import { sendEmail } from '../general/SendMail.js';
 
 const publicAccount = (account) => {
@@ -74,8 +75,8 @@ export const register = async (req, res) => {
     try {
       await sendEmail({
         to: account.email,
-        subject: 'Registro exitoso',
-        text: 'Tu registro se ha realizado con éxito.',
+        subject: 'Te damos la bienvenida a Worldcar',
+        ...createWelcomeEmailTemplate(account.person),
       });
     } catch (error) {
       console.error('La cuenta se registró, pero no se pudo enviar el correo:', error);

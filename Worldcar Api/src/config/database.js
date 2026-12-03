@@ -17,7 +17,7 @@ const sequelize = new Sequelize(process.env.DB_NAME, process.env.DB_USER, proces
   dialect: 'postgres',
   host: process.env.DB_HOST,
   port,
-  logging: false,
+  logging: true, // Habilita el registro de consultas SQL
 });
 
 export default sequelize;
