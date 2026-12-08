@@ -5,7 +5,7 @@ function Topbar({ onMenuClick }) {
         <button
           className="topbar-menu-button"
           type="button"
-          aria-label="Alternar menú de navegación"
+          aria-label="Abrir menú de navegación"
           onClick={onMenuClick}
         >
           <span />

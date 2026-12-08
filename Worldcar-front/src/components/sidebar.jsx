@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
+import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
 import PointOfSaleOutlinedIcon from "@mui/icons-material/PointOfSaleOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import WidgetsOutlinedIcon from "@mui/icons-material/WidgetsOutlined";
@@ -36,7 +38,14 @@ function getMenuIcon(item) {
   return menuIcons[iconName] || menuIcons[menuName] || WidgetsOutlinedIcon;
 }
 
-function Sidebar({ isOpen, isCollapsed, onNavigate, onLogout, logoutError }) {
+function Sidebar({
+  isOpen,
+  isCollapsed,
+  onNavigate,
+  onToggleCollapse,
+  onLogout,
+  logoutError,
+}) {
   const [navigationItems, setNavigationItems] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [menuError, setMenuError] = useState(false);
@@ -83,15 +92,33 @@ function Sidebar({ isOpen, isCollapsed, onNavigate, onLogout, logoutError }) {
       id="dashboard-sidebar"
       className={`dashboard-sidebar${isOpen ? " is-open" : ""}${isCollapsed ? " is-collapsed" : ""}`}
     >
-      <a className="sidebar-brand" href="#inicio" onClick={onNavigate}>
-        <span className="sidebar-brand-mark" aria-hidden="true">
-          w
-        </span>
-        <span>
-          <strong>worldcar</strong>
-          <small>tu espacio de movilidad</small>
-        </span>
-      </a>
+      <div className="sidebar-header">
+        <a
+          className="sidebar-brand"
+          href="#inicio"
+          onClick={onNavigate}
+          title="Worldcar"
+        >
+          <span className="sidebar-brand-mark" aria-hidden="true">
+            w
+          </span>
+          <span className="sidebar-brand-copy">
+            <strong>worldcar</strong>
+            <small>tu espacio de movilidad</small>
+          </span>
+        </a>
+        <button
+          className={`sidebar-collapse-toggle${isCollapsed ? " is-collapsed" : ""}`}
+          type="button"
+          onClick={onToggleCollapse}
+          aria-label={isCollapsed ? "Expandir menú" : "Contraer menú"}
+          aria-expanded={!isCollapsed}
+          aria-controls="dashboard-sidebar"
+          title={isCollapsed ? "Expandir menú" : "Contraer menú"}
+        >
+          <ChevronLeftIcon aria-hidden="true" />
+        </button>
+      </div>
 
       <p className="sidebar-section-label">MENÚ PRINCIPAL</p>
       <nav
@@ -116,11 +143,12 @@ function Sidebar({ isOpen, isCollapsed, onNavigate, onLogout, logoutError }) {
                   href={item.route}
                   onClick={onNavigate}
                   aria-current={index === 0 ? "page" : undefined}
+                  title={item.name}
                 >
                   <span className="sidebar-link-icon" aria-hidden="true">
                     <MenuIcon fontSize="small" />
                   </span>
-                  {item.name}
+                  <span className="sidebar-link-label">{item.name}</span>
                   {index === 0 && (
                     <span className="sidebar-link-dot" aria-hidden="true" />
                   )}
@@ -174,14 +202,20 @@ function Sidebar({ isOpen, isCollapsed, onNavigate, onLogout, logoutError }) {
           <span className="sidebar-avatar" aria-hidden="true">
             W
           </span>
-          <span>
+          <span className="sidebar-footer-account-copy">
             <strong>Worldcar</strong>
             <small>Panel de gestión</small>
           </span>
         </div>
-        <button className="sidebar-logout" type="button" onClick={onLogout}>
-          <span aria-hidden="true">↪</span>
-          Cerrar sesión
+        <button
+          className="sidebar-logout"
+          type="button"
+          onClick={onLogout}
+          aria-label="Cerrar sesión"
+          title="Cerrar sesión"
+        >
+          <LogoutOutlinedIcon aria-hidden="true" />
+          <span className="sidebar-logout-label">Cerrar sesión</span>
         </button>
         {logoutError && (
           <p className="sidebar-logout-error" role="alert">

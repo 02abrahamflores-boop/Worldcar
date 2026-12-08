@@ -13,13 +13,12 @@ function Layout({ children }) {
     setIsSidebarOpen(false);
   }
 
-  function toggleSidebar() {
-    if (window.matchMedia("(max-width: 760px)").matches) {
-      setIsSidebarOpen((isOpen) => !isOpen);
-      return;
-    }
-
+  function toggleSidebarCollapse() {
     setIsSidebarCollapsed((isCollapsed) => !isCollapsed);
+  }
+
+  function toggleMobileSidebar() {
+    setIsSidebarOpen((isOpen) => !isOpen);
   }
 
   function handleLogout() {
@@ -40,6 +39,7 @@ function Layout({ children }) {
         isOpen={isSidebarOpen}
         isCollapsed={isSidebarCollapsed}
         onNavigate={closeSidebar}
+        onToggleCollapse={toggleSidebarCollapse}
         onLogout={handleLogout}
         logoutError={logoutError}
       />
@@ -52,7 +52,7 @@ function Layout({ children }) {
         />
       )}
       <div className="dashboard-main">
-        <Topbar onMenuClick={toggleSidebar} />
+        <Topbar onMenuClick={toggleMobileSidebar} />
         <div className="dashboard-content">{children}</div>
       </div>
     </div>

@@ -204,6 +204,28 @@ export const activate = async (req, res) => {
   }
 };
 
+export const deactivate = async (req, res) => {
+  const accountId = getPositiveInteger(req.params?.id);
+  if (accountId === null) {
+    return res.status(400).json({ message: 'El id de la cuenta no es válido.' });
+  }
+
+  try {
+    const account = await Account.findByPk(accountId);
+    if (!account) {
+      return res.status(404).json({ message: 'No se encontró la cuenta.' });
+    }
+
+    await account.update({ isActived: false });
+    return res.status(200).json({
+      message: 'Cuenta desactivada correctamente.',
+      account: publicAccount(account),
+    });
+  } catch (error) {
+    return handleError(res, error);
+  }
+};
+
 export const deleteAccount = async (req, res) => {
   const accountId = getPositiveInteger(req.params?.id);
   if (accountId === null) {
