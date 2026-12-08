@@ -20,7 +20,80 @@ Ya incluye:
 - Semillas de roles.
 - Envío de correo de bienvenida.
 
-## 2. Secuencia seguida para construirlo
+## 2. Historia cronológica: qué fuiste haciendo y qué pediste a la IA
+
+Esta cronología se reconstruyó con los pedidos anteriores y con los archivos que existen ahora. Los textos bajo **Pedido a la IA** resumen lo que solicitaste; algunos mensajes de seguimiento eran correcciones breves, por eso aquí se explica su intención en palabras sencillas.
+
+### 18 de noviembre: iniciar la API y conectarla con la base de datos
+
+1. Pediste configurar y levantar la API usando `APP_PORT`.
+2. Después pediste que se iniciara con `npm run dev`. Para eso se usa Nodemon, que reinicia el servidor cuando guardas cambios.
+3. Pediste agregar los modelos con Sequelize y sincronizarlos con la base de datos.
+
+**Qué significa:** Express recibe las peticiones; Sequelize traduce las operaciones de JavaScript a consultas de PostgreSQL. `app.js` inicia el servidor y `sync.js` sincroniza los modelos.
+
+**Pedido a la IA, en ese orden:** “Configura y levanta la aplicación de la API y usa APP_PORT”; “que arranque con npm run dev”; “agrega esos modelos, recuerda que es con Sequelize”; “configura ese archivo usando Sequelize para sincronizar los modelos con la base de datos”.
+
+**Archivos que intervienen:** `app.js`, `package.json`, `src/config/database.js`, `src/models/` y `sync.js`.
+
+### 18 y 19 de noviembre: cuentas, correo y roles
+
+4. Pediste un método para enviar correos con Nodemailer y variables de entorno.
+5. Aclaraste que `isActived` debía ser booleano (verdadero/falso).
+6. Pediste registrar cuentas, listarlas, actualizarlas y activarlas; si el registro funcionaba, debía enviarse un correo.
+7. Luego pediste completar el CRUD de cuentas y aclaraste que las rutas debían estar en `routes`, separadas del controlador.
+8. Pediste un CRUD para roles, también con activar y desactivar.
+9. Pediste el script `db:undo` para deshacer las semillas y corregiste el alcance: crear ese script sin borrar otras cosas.
+
+**Qué significa:** el controlador contiene la lógica (crear, buscar, cambiar o borrar); las rutas asocian cada URL con esa lógica. Una semilla crea datos iniciales, como roles, y `db:undo` permite deshacer esa carga inicial.
+
+**Pedidos a la IA, resumidos en orden:** “Crea un método de send email usando variables de entorno con Nodemailer”; “`isActived` es boolean”; “implementa register con Nodemailer, getList, update y activate”; “crea un CRUD completo para registrar, listar, actualizar y borrar cuentas”; “lo que sea rutas va en la carpeta routes”; “crea un CRUD para role con activar o desactivar”; “crea el script db:undo para deshacer los seeds”; “solo era crear eso, no elimines nada”.
+
+**Archivos que intervienen:** `src/general/SendMail.js`, `src/config/welcome-email.template.js`, `src/controller/accounts.controller.js`, `src/routes/accounts.routes.js`, `src/controller/role.controller.js`, `src/routes/role.route.js` y `src/config/undo-seed.js`.
+
+### 25 de noviembre: probar el registro, preparar el correo y precisar el login
+
+10. Preguntaste qué URL y qué datos poner en Postman para registrar una cuenta, y dónde se veía esa ruta en el código.
+11. Pediste una plantilla de bienvenida moderna que usara nombre y apellido.
+12. Pediste un login con una especificación inicial que mencionaba Mongoose y email o username; enseguida aclaraste que no querías Mongoose y que el login **no** debía recibir username.
+
+**Qué significa:** se debe usar la tecnología que realmente tiene el proyecto: Sequelize y PostgreSQL. El login actual recibe `email` y `password`; no acepta `username`. Postman sirve para enviar solicitudes de prueba a la API sin tener todavía el formulario del frontend.
+
+**Pedidos a la IA, resumidos en orden:** “Pásame lo que te pide para poner en Postman para registrar un usuario”; “pásame la ruta”; “¿en qué parte se muestra la ruta en el código?”; “crea una plantilla de email de bienvenida con el nombre y apellido”; “haz la función de login… nada de usar Mongoose”; “el método login no debe recibir username”.
+
+**Archivos que intervienen:** `src/routes/accounts.routes.js`, `src/config/welcome-email.template.js`, `src/controller/auth.controller.js` y `src/routes/auth.routes.js`.
+
+### 26 de noviembre: permitir solicitudes desde el frontend
+
+13. Pediste instalar y configurar CORS para que el navegador pudiera enviar solicitudes desde el frontend a la API.
+
+**Qué significa:** CORS es una regla del navegador que controla qué sitios pueden llamar a la API. Actualmente `app.js` configura `cors()`.
+
+**Pedido a la IA:** “Instala y configura CORS para recibir peticiones externas”.
+
+### 3 de diciembre: devolver el menú según la cuenta y su rol
+
+14. Pediste recibir un token, obtener el ID de la cuenta, consultar su rol y devolver el menú correspondiente a ese rol.
+15. Después preguntaste la ruta para probarlo en Postman.
+
+**Qué significa:** después del login, el token identifica la cuenta. La API busca el rol relacionado y responde con el menú que está guardado para ese rol. La ruta es `GET /api/menu` y requiere `Authorization: Bearer <token>`.
+
+**Pedidos a la IA, resumidos en orden:** “Recibir un token, obtener el ID del usuario, consultar la cuenta y el rol y retornar el menú”; “pásame la ruta para probarla en Postman”.
+
+**Archivos que intervienen:** `src/controller/menu.controller.js`, `src/routes/menu.routes.js`, `src/models/index.js` y `app.js`.
+
+### 7 de diciembre: completar y validar las operaciones de cuentas
+
+16. El trabajo más reciente del backend completó el soporte de cuentas que necesita la pantalla de administración: crear, listar, editar, activar, desactivar y eliminar, además de validar los datos y no devolver la contraseña.
+17. En esa misma etapa pediste separar la explicación en dos documentos, guardarlos fuera de las carpetas de los proyectos y quitar las guías anteriores que se repetían. Por eso esta guía y la del frontend quedaron en la carpeta principal.
+
+**Qué significa:** el frontend puede llamar a cada operación y mostrar el resultado, pero la API sigue siendo quien valida y guarda los datos.
+
+**Archivos que intervienen:** `src/controller/accounts.controller.js` y `src/routes/accounts.routes.js`. Las guías actuales son `AVANCE_Y_PASOS_API_WORLDcar.md` y `AVANCE_Y_PASOS_FRONT_WORLDcar.md`; sustituyen la guía general y la guía de login/correo que estaban duplicadas.
+
+## 3. Resumen técnico para ubicarte
+
+La siguiente guía resume las funciones que ya existen. Léela junto con la cronología de arriba: esta sección explica las partes; no pretende ser una lista exacta de cada pedido.
 
 ### Paso 1: Crear el proyecto
 
@@ -211,7 +284,7 @@ El flujo es:
 - Cargar el menú correspondiente al rol.
 - Manejar token ausente, inválido o vencido.
 
-## 3. Archivos principales
+## 4. Archivos principales
 
 - `app.js`: configuración de Express y montaje de routers.
 - `src/config/database.js`: conexión de Sequelize.
@@ -229,7 +302,7 @@ El flujo es:
 - `src/general/SendMail.js`: envío de correo.
 - `sync.js`: sincronización de modelos.
 
-## 4. Variables de entorno
+## 5. Variables de entorno
 
 ```text
 APP_PORT=
@@ -246,7 +319,7 @@ EMAIL_SERVICE=
 
 No subir `.env`, claves, tokens ni contraseñas reales.
 
-## 5. Inicio y pruebas
+## 6. Inicio y pruebas
 
 ```bash
 cd "C:\Users\USUARIO\OneDrive\Desktop\Worldcar\Worldcar Api"
@@ -268,7 +341,7 @@ GET http://localhost:3000/api/menu
 
 `GET /api/menu` requiere el token recibido en el login.
 
-## 6. Próximos pasos
+## 7. Próximos pasos
 
 1. Probar todas las rutas de cuentas con Postman.
 2. Probar actualización parcial y completa.

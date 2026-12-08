@@ -21,7 +21,81 @@ Ya incluye:
 - Consumo de roles para llenar el formulario de cuentas.
 - Diseño responsivo con CSS propio.
 
-## 2. Secuencia seguida para construirlo
+## 2. Historia cronológica: qué fuiste haciendo y qué pediste a la IA
+
+Esta cronología se reconstruyó con los pedidos anteriores y con los archivos que existen ahora. Los textos bajo **Pedido a la IA** resumen lo que solicitaste; los pedidos de diseño y correcciones se explican con palabras sencillas para que puedas repetir el proceso.
+
+### 25 de noviembre: empezar la aplicación web
+
+1. Pediste crear una web app con React, una pantalla de login y rutas para verla en `/` o `/login`.
+2. En ese primer pedido también mencionaste Express y Nodemon. La estructura que existe hoy terminó separando responsabilidades: React y Vite construyen la interfaz; Express está en `server.js` para servir la versión compilada cuando se ejecuta en producción.
+
+**Qué significa:** React dibuja las pantallas; Vite permite trabajar y probarlas durante el desarrollo; React Router cambia de pantalla sin recargar todo el sitio. Express no dibuja el login: sirve los archivos ya construidos.
+
+**Pedido a la IA:** “Voy a crear una webApp con React… crea las rutas en el directorio routes y el primer componente login en views que se renderice en `/` o `/login`”.
+
+**Archivos que intervienen:** `package.json`, `index.html`, `src/main.jsx`, `src/routes/AppRoutes.jsx`, `src/views/login.jsx` y `server.js`.
+
+### 26 de noviembre: conectar el login con la API
+
+3. Pediste crear `axios.js` usando `API_URL` del archivo `.env`, y guardar los estilos CSS dentro de `public`.
+4. Pediste crear e implementar un servicio `login` que enviara las credenciales a `api/auth/login`.
+5. También pediste configurar CORS en la API para permitir la comunicación desde el frontend.
+
+**Qué significa:** el componente del login recoge el correo y la contraseña; el servicio los envía a la API; Axios centraliza la URL base. La API actual espera las propiedades `email` y `password`.
+
+**Pedidos a la IA, resumidos en orden:** “Crea axios.js para configurar la URL_BASE a partir de API_URL del .env”; “en public agrega lo que sea CSS”; “crea un método login que consuma `api/auth/login`”; “implementa el servicio login para iniciar sesión”; “instala y configura CORS para recibir peticiones externas”.
+
+**Archivos que intervienen:** `src/config/axios.js`, `src/services/auth.service.js`, `src/views/login.jsx`, `public/login.css` y la configuración de CORS en la API.
+
+### 2 de diciembre: enviar el token y crear el dashboard
+
+6. Pediste que Axios leyera el token de `localStorage` y lo enviara en el encabezado de cada petición a la API.
+7. Pediste crear los componentes principales del panel (layout, sidebar y topbar) y una vista de dashboard, con estilo moderno en tonos marrones y beige.
+8. Luego pediste conectar ese diseño con el login y mantener el CSS en `public`.
+
+**Qué significa:** el login guarda el token cuando la API lo devuelve. Axios puede adjuntarlo para que la API reconozca al usuario en las peticiones protegidas. El layout es el marco común; sidebar y topbar son la navegación lateral y la barra superior.
+
+**Pedidos a la IA, resumidos en orden:** “Configura axios.js tomando el token de localStorage y enviándolo en todas las peticiones”; “crea los tres componentes y el dashboard con estilo marrón y beige”; “vincula eso con el login y el CSS va en public”.
+
+**Archivos que intervienen:** `src/config/axios.js`, `src/components/layout.jsx`, `src/components/sidebar.jsx`, `src/components/topbar.jsx`, `src/views/Dashboard.jsx` y `public/dashboard.css`.
+
+### 3 de diciembre: mostrar el menú de la API y pulir la navegación
+
+9. Pediste crear un servicio que consumiera `api/menu` y llamarlo al renderizar el sidebar.
+10. Compartiste un ejemplo de respuesta con opciones como Dashboard, Configuración, Inventario y Ventas, algunas con submódulos. Pediste que ese menú se mostrara en el sidebar.
+11. Después solicitaste, en este orden, scroll; un sidebar que pudiera contraerse; una vista 404 (NotFound); un botón para cerrar sesión; mantener el layout también en NotFound; y submenús que pudieran contraerse.
+12. Fuiste ajustando el diseño: las flechas, la posición y el ancho del sidebar/topbar, los espacios del contenido, los iconos Material UI y la apariencia del menú contraído. En una corrección aclaraste que el control para contraer debía quedarse en el sidebar.
+
+**Qué significa:** el servicio pide el menú a la API; el sidebar transforma esa respuesta en enlaces. NotFound se muestra cuando una URL no coincide con una pantalla. Cerrar sesión elimina el token guardado.
+
+**Pedidos a la IA, resumidos en orden:** “Importa Axios, consume `api/menu` y crea el servicio”; “consume el servicio de menú al renderizar el sidebar”; “renderiza en el sidebar el menú que devuelve la API”; “implementa un scroll”; “haz el menú retráctil”; “crea una vista NotFound y un botón para cerrar sesión”; “mantén sidebar y topbar en NotFound”; “haz que los submenús se puedan retraer”; después pediste corregir flechas, espacios e iconos y dejar el botón de contraer en el sidebar.
+
+**Archivos que intervienen:** `src/services/menu.service.js`, `src/components/sidebar.jsx`, `src/components/layout.jsx`, `src/components/topbar.jsx`, `src/views/NotFound.jsx`, `src/routes/AppRoutes.jsx` y `public/dashboard.css`.
+
+### 3 al 7 de diciembre: crear administración de cuentas
+
+13. Preguntaste si ya existía un componente para listar usuarios.
+14. Luego pediste un CRUD de cuentas: `AccountsList.jsx` y `AccountsForm.jsx` dentro de `AccountsManager`, accesible en `/config/user`.
+15. En los siguientes ajustes pediste agregar usuarios y activar o desactivar cuentas, y después avisaste que la sección de administración no funcionaba para que se revisara.
+16. El resultado actual incluye consulta de cuentas y roles, creación, edición, cambio de estado y eliminación con confirmación; también muestra mensajes de carga, error y éxito.
+
+**Qué significa:** CRUD son las operaciones básicas: crear (Create), consultar (Read), actualizar (Update) y eliminar (Delete). El formulario captura los datos; la lista muestra las cuentas y sus acciones; el servicio llama a los endpoints de la API.
+
+**Pedidos a la IA, resumidos en orden:** “¿Tengo componente para listar los usuarios?”; “crea un componente CRUD importando AccountsList y AccountsForm en AccountsManager, que se renderiza en `config/user`”; “método para activar/desactivar y agregar usuarios”; “en admin users no está funcionando, revisa”.
+
+**Archivos que intervienen:** `src/views/AccountsManager.jsx`, `src/components/account/AccountsForm.jsx`, `src/components/account/AccountsList.jsx`, `src/services/accounts.service.js` y `src/routes/AppRoutes.jsx`.
+
+### 7 de diciembre: separar las guías para poder repetir el trabajo
+
+17. Pediste actualizar la guía del backend, crear una guía equivalente para el frontend y dejar ambas fuera de las carpetas `Worldcar Api` y `Worldcar-front`.
+18. También preguntaste si las explicaciones eran para alguien que está empezando, con pasos y ejemplos de qué pedirle a la IA. Esta guía se amplía con ese propósito.
+
+**Archivos de guía:** `AVANCE_Y_PASOS_API_WORLDcar.md` y `AVANCE_Y_PASOS_FRONT_WORLDcar.md`, ambos en la carpeta principal del proyecto.
+
+## 3. Resumen técnico para ubicarte
+
+La siguiente guía resume las funciones que ya existen. Léela junto con la cronología de arriba: esta sección explica las partes; no pretende ser una lista exacta de cada pedido.
 
 ### Paso 1: Crear el proyecto
 
@@ -194,7 +268,7 @@ El sidebar permite enlaces a configuraciones como `/config/user` y submódulos c
 - Mantener el menú cerrado al navegar en móvil.
 - Evitar enlaces que apunten a rutas inexistentes.
 
-## 3. Archivos principales
+## 4. Archivos principales
 
 - `src/main.jsx`: arranque de React y BrowserRouter.
 - `src/routes/AppRoutes.jsx`: rutas.
@@ -214,7 +288,7 @@ El sidebar permite enlaces a configuraciones como `/config/user` y submódulos c
 - `public/login.css`: estilos del login.
 - `server.js`: servidor de producción.
 
-## 4. Flujo completo actual
+## 5. Flujo completo actual
 
 ```text
 Usuario
@@ -239,7 +313,7 @@ Para cuentas:
   → Actualizar tabla y mensajes
 ```
 
-## 5. Inicio y build
+## 6. Inicio y build
 
 ```bash
 cd "C:\Users\USUARIO\OneDrive\Desktop\Worldcar\Worldcar-front"
@@ -251,7 +325,7 @@ npm start
 
 Vite sirve en modo desarrollo y Express puede servir la carpeta `dist` en producción.
 
-## 6. Próximos pasos
+## 7. Próximos pasos
 
 1. Proteger páginas que requieran sesión.
 2. Redirigir a login si el token falta o vence.
