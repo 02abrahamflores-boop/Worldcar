@@ -2,6 +2,39 @@
 
 Documento actualizado al 7 de diciembre de 2026.
 
+## Empieza aquí: receta sencilla para reconstruir la página
+
+Esta guía es para volver a crear la página desde el principio y llegar a las funciones que ya tiene Worldcar. Primero debe funcionar la API; después la página se conecta a ella. Conserva la carpeta actual como ejemplo y no la borres mientras aprendes.
+
+**Regla de oro:** haz un paso y pruébalo antes de seguir. Si algo no sale, nos quedamos en ese paso y lo arreglamos juntos.
+
+### Los ingredientes
+
+- Node.js y npm: sirven para ejecutar la página e instalar herramientas.
+- VS Code: aquí abrirás y editarás los archivos.
+- La API de Worldcar encendida: la página necesita pedirle datos.
+- La dirección de la API para configurar la conexión. No pongas contraseñas ni tokens en el código.
+
+### El orden de la receta
+
+1. **Preparar la masa:** crear una aplicación con React y Vite.
+   - **Debe quedar así:** la página abre en el navegador usando `npm run dev`.
+2. **Preparar las pantallas:** crear el login y las rutas para cambiar de pantalla.
+   - **Debe quedar así:** `/login` muestra el formulario y una dirección desconocida muestra la página 404.
+3. **Conectar con la API:** configurar Axios con la dirección de la API.
+   - **Debe quedar así:** la página puede enviar una solicitud a la API.
+4. **Hacer el login:** enviar correo y contraseña a la API y guardar el token recibido.
+   - **Debe quedar así:** un login correcto abre el dashboard; uno incorrecto muestra un mensaje.
+5. **Armar el panel:** crear el layout, el menú lateral, la barra superior y el dashboard.
+   - **Debe quedar así:** las pantallas comparten el mismo diseño y el botón de cerrar sesión borra el token.
+6. **Servir el menú:** pedir a la API el menú usando el token.
+   - **Debe quedar así:** el menú aparece según el rol de la cuenta.
+7. **Preparar cuentas:** crear la pantalla para consultar, agregar, editar, activar, desactivar y eliminar cuentas.
+   - **Debe quedar así:** los cambios se ven en la lista y los errores se muestran con claridad.
+8. **Probar y servir la página:** ejecutar `npm run build` para comprobar que está lista para producción.
+
+**Importante:** no necesitas entender todas las palabras técnicas antes de empezar. En cada paso te explicaré qué abrir, qué copiar y cómo reconocer que funcionó. La API se termina primero; luego hacemos esta receta.
+
 ## 1. Qué lleva construido el frontend
 
 El frontend está hecho con React 19, Vite, React Router, Axios y Material UI.

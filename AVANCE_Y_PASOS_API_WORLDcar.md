@@ -2,6 +2,40 @@
 
 Documento actualizado al 7 de diciembre de 2026.
 
+## Empieza aquí: receta sencilla para reconstruir la API
+
+Esta guía es para volver a crear la API desde el principio y llegar a las funciones que ya tiene Worldcar. No tienes que hacer todo hoy ni aprender todos los nombres técnicos de memoria.
+
+**Regla de oro:** haz una receta a la vez. Prueba que funcione antes de pasar a la siguiente. Conserva la carpeta actual como ejemplo; no la borres mientras aprendes.
+
+### Los ingredientes
+
+- Node.js y npm: sirven para ejecutar JavaScript e instalar herramientas.
+- PostgreSQL: guarda las cuentas y los roles.
+- VS Code: aquí abrirás y editarás los archivos.
+- Postman: sirve para probar la API sin tener lista la página.
+- Los datos de conexión de PostgreSQL. No compartas contraseñas ni las subas a Internet.
+
+### El orden de la receta
+
+1. **Preparar la cocina:** crear una carpeta nueva para la API e instalar Express, Sequelize y las herramientas necesarias.
+   - **Debe quedar así:** puedes iniciar el servidor con `npm run dev`.
+2. **Conectar la despensa:** configurar PostgreSQL y las variables del archivo `.env`.
+   - **Debe quedar así:** la API se conecta a la base de datos sin mostrar errores.
+3. **Preparar las fichas:** crear las tablas de cuentas y roles, relacionarlas y cargar los roles iniciales.
+   - **Debe quedar así:** al sincronizar la base de datos, aparecen las tablas y los roles.
+4. **Cocinar las cuentas:** crear y probar las rutas para registrar, consultar, editar, activar, desactivar y eliminar cuentas.
+   - **Debe quedar así:** Postman puede probar cada operación y la respuesta nunca muestra la contraseña.
+5. **Preparar la llave:** crear el login con correo y contraseña y devolver un token.
+   - **Debe quedar así:** Postman recibe un token al iniciar sesión correctamente.
+6. **Servir el menú:** usar el token para identificar la cuenta y devolver el menú de su rol.
+   - **Debe quedar así:** `GET /api/menu` funciona con el token y no funciona si falta.
+7. **Añadir el correo:** enviar el correo de bienvenida al registrar una cuenta.
+   - **Debe quedar así:** la cuenta se guarda aunque el servicio de correo falle.
+8. **Probar el plato completo:** revisar las rutas y luego conectar la API con la página web.
+
+**Cuando trabajemos en una receta**, te indicaré qué carpeta abrir, qué comando copiar, qué resultado esperar y qué hacer si aparece un error. No ejecutes todos los pasos de una vez.
+
 ## 1. Qué lleva construido el backend
 
 Worldcar API es un backend hecho con Node.js, Express, ES Modules, Sequelize y PostgreSQL.
